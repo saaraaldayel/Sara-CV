@@ -1,54 +1,276 @@
-
 /* External style sheet */
+
+html {
+    background-color: #E8EFF5;
+}
 
 body {
     font-family: arial, helvetica, sans-serif;
     color: #394552;
-    margin-left: 40px;
+    max-width: 1000px;
+    margin: 40px auto;
+    background: linear-gradient(to right,
+        #243B53 34%, white 34%);
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(36, 59, 83, 0.15);
+    display: grid;
+    grid-template-columns: 34% 66%;
+    grid-template-rows: repeat(14, auto);
+    line-height: 1.7;
+    overflow: hidden;
 }
 
-h1 {
-    font-family: tahoma, helvetica, sans-serif;
-    color: #243B53;
-    font-size: 36pt;
+/* Personal logo */
+
+body::before {
+    content: "SA";
+    grid-column: 1;
+    grid-row: 1;
+    width: 90px;
+    height: 90px;
+    line-height: 90px;
+    text-align: center;
+    border: 2px solid #BCCCDC;
+    border-radius: 50%;
+    color: white;
+    font-size: 30pt;
+    margin: 30px auto 10px;
 }
+
+/* Personal introduction */
+
+h1 {
+    grid-column: 1;
+    grid-row: 2;
+    font-family: tahoma, helvetica, sans-serif;
+    color: white;
+    font-size: 24pt;
+    text-align: center;
+    margin: 10px 15px;
+}
+
+.subtitle {
+    grid-column: 1;
+    grid-row: 3;
+    color: #D9E2EC;
+    font-size: 12pt;
+    text-align: center;
+    margin: 10px 20px;
+}
+
+body > p:nth-of-type(2) {
+    grid-column: 1;
+    grid-row: 4;
+    text-align: center;
+}
+
+/* Section headings */
 
 h2 {
     font-family: tahoma, helvetica, sans-serif;
     color: #243B53;
-    font-size: 20pt;
-    text-decoration: underline;
+    font-size: 19pt;
+    border-bottom: 2px solid #BCCCDC;
+    padding-bottom: 8px;
+    margin: 25px 30px 10px;
 }
 
 p {
     font-size: 12pt;
+    margin: 10px 30px;
 }
 
-.subtitle {
-    color: #627D98;
-    font-size: 14pt;
-    font-weight: bold;
+/* About Me */
+
+h2:nth-of-type(1) {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+body > p:nth-of-type(3) {
+    grid-column: 2;
+    grid-row: 2 / 5;
+}
+
+/* Education */
+
+h2:nth-of-type(2) {
+    grid-column: 1;
+    grid-row: 5;
+    color: white;
+}
+
+table {
+    grid-column: 1;
+    grid-row: 6 / 9;
+    border-collapse: collapse;
+    margin: 10px 20px;
+    color: white;
+    font-size: 10pt;
+}
+
+th, td {
+    border: 1px solid #627D98;
+    padding: 8px;
+    text-align: left;
+    overflow-wrap: anywhere;
 }
 
 th {
+    background-color: #486581;
+    color: white;
+}
+
+/* Skills */
+
+h2:nth-of-type(3) {
+    grid-column: 2;
+    grid-row: 5;
+}
+
+ul {
+    grid-column: 2;
+    grid-row: 6 / 9;
+    list-style-type: none;
+    padding: 0;
+    margin: 10px 30px;
+}
+
+li {
+    background-color: #F0F4F8;
     color: #243B53;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid #627D98;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+li:hover {
+    background-color: #D9E2EC;
+    transform: translateX(5px);
+}
+
+/* Certifications */
+
+h2:nth-of-type(4) {
+    grid-column: 2;
+    grid-row: 9;
+}
+
+body > p:nth-of-type(4),
+body > p:nth-of-type(5),
+body > p:nth-of-type(6) {
+    grid-column: 2;
+    background-color: #F0F4F8;
+    padding: 12px;
+    border-radius: 6px;
+    color: #243B53;
+}
+
+body > p:nth-of-type(4) {
+    grid-row: 10;
+}
+
+body > p:nth-of-type(5) {
+    grid-row: 11;
+}
+
+body > p:nth-of-type(6) {
+    grid-row: 12;
+}
+
+/* Contact information */
+
+h2:nth-of-type(5) {
+    grid-column: 1;
+    grid-row: 9;
+    color: white;
+    font-size: 16pt;
+}
+
+body > p:nth-of-type(7) {
+    grid-column: 1;
+    grid-row: 10 / 13;
+    color: #D9E2EC;
+    font-size: 10pt;
+    overflow-wrap: anywhere;
 }
 
 a {
-    color: #243B53;
+    color: #D9E2EC;
+    text-decoration: none;
 }
 
 a.nodec {
-    text-decoration: none;
+    display: inline-block;
+    background-color: #D9E2EC;
+    color: #243B53;
+    padding: 10px 25px;
+    border-radius: 25px;
     font-weight: bold;
+    transition: 0.3s;
+}
+
+a[href^="mailto:"]::before {
+    content: "\2709";
+    margin-right: 7px;
 }
 
 a:hover {
     text-decoration: underline;
+}
+
+a.nodec:hover {
+    background-color: white;
+    transform: translateY(-3px);
+    text-decoration: none;
+}
+
+/* Closing message */
+
+body > p:last-of-type {
+    grid-column: 2;
+    grid-row: 14;
+    text-align: center;
     color: #627D98;
+    font-size: 11pt;
+    padding: 20px;
+    border-top: 1px solid #D9E2EC;
 }
 
-ul {
-    margin-left: 20px;
-}
+/* Mobile screen */
 
+@media (max-width: 700px) {
+    body {
+        display: block;
+        background: white;
+        margin: 15px;
+        padding: 20px;
+    }
+
+    body::before {
+        display: block;
+        background-color: #243B53;
+    }
+
+    h1, h2:nth-of-type(2),
+    h2:nth-of-type(5) {
+        color: #243B53;
+    }
+
+    .subtitle, body > p:nth-of-type(7), a {
+        color: #486581;
+    }
+
+    table {
+        color: #394552;
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    h2, p, ul {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
