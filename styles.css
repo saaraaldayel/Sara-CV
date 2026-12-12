@@ -1,0 +1,54 @@
+
+/* External style sheet */
+
+body {
+    font-family: arial, helvetica, sans-serif;
+    color: #394552;
+    margin-left: 40px;
+}
+
+h1 {
+    font-family: tahoma, helvetica, sans-serif;
+    color: #243B53;
+    font-size: 36pt;
+}
+
+h2 {
+    font-family: tahoma, helvetica, sans-serif;
+    color: #243B53;
+    font-size: 20pt;
+    text-decoration: underline;
+}
+
+p {
+    font-size: 12pt;
+}
+
+.subtitle {
+    color: #627D98;
+    font-size: 14pt;
+    font-weight: bold;
+}
+
+th {
+    color: #243B53;
+}
+
+a {
+    color: #243B53;
+}
+
+a.nodec {
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #627D98;
+}
+
+ul {
+    margin-left: 20px;
+}
+
